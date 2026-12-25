@@ -37,7 +37,7 @@
     radial-gradient(90% 60% at 85% 0%,rgba(124,108,255,.55),transparent 60%),
     radial-gradient(80% 55% at 0% 100%,rgba(76,29,149,.6),transparent 62%),
     linear-gradient(160deg,#1d0b45 0%,#14092e 55%,#0a0518 100%)}
-  .orb{position:absolute;border-radius:50%;filter:blur(50px);opacity:.5;will-change:transform;animation:drift 13s ease-in-out infinite alternate}
+  .orb{position:absolute;border-radius:50%;filter:blur(50px);opacity:.5;will-change:transform;animation:drift 26s ease-in-out infinite alternate}
   .orb-a{width:44vmax;height:44vmax;right:-16vmax;top:-14vmax;background:var(--accent);transition:background 1s ease}
   .orb-b{width:34vmax;height:34vmax;left:-14vmax;bottom:-10vmax;background:rgba(255,255,255,.14);animation-duration:17s;animation-direction:alternate-reverse}
   @keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-3vmax,2.4vmax,0) scale(1.1)}}
@@ -71,7 +71,6 @@
     color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.22);white-space:nowrap;
     transition:opacity .4s ease,transform .6s cubic-bezier(.22,1,.36,1)}
   .object{position:relative;width:min(300px,72vw);filter:drop-shadow(0 34px 44px rgba(0,0,0,.5));
-    animation:floaty 5.5s ease-in-out infinite alternate;will-change:transform;
     transition:opacity .35s ease}
   .object{perspective:950px}
   .object svg{width:100%;height:auto;display:block;overflow:visible;animation:objectIn .75s cubic-bezier(.22,1,.36,1)}
@@ -87,24 +86,24 @@
   .wardrobe-glow{animation:glowPulse 5.6s ease-in-out infinite}
   @keyframes glowPulse{0%,16%,92%,100%{opacity:.25}40%,70%{opacity:.95}}
   /* Dumbbell rocks/rotates like a product turntable, ring spins */
-  .dbell{transform-origin:160px 150px;will-change:transform;animation:dbellRock 4.8s ease-in-out infinite}
-  @keyframes dbellRock{0%{transform:rotate(-15deg) translateY(4px)}25%{transform:rotate(0deg) translateY(-11px)}50%{transform:rotate(15deg) translateY(4px)}75%{transform:rotate(0deg) translateY(-11px)}100%{transform:rotate(-15deg) translateY(4px)}}
+  .dbell{transform-origin:160px 150px;will-change:transform;animation:dbellRock 6.4s ease-in-out infinite}
+  @keyframes dbellRock{0%{transform:rotate(-8deg) translateY(2px)}50%{transform:rotate(8deg) translateY(-6px)}100%{transform:rotate(-8deg) translateY(2px)}}
   .db-ring{transform-origin:160px 150px;animation:ringSpin 16s linear infinite}
   @keyframes ringSpin{to{transform:rotate(360deg)}}
   .stage.switching .object{opacity:0;filter:blur(7px) drop-shadow(0 34px 44px rgba(0,0,0,.5))}
   .stage.switching .giant span{opacity:0;transform:scale(1.06)}
   .chip{position:absolute;z-index:2;background:rgba(10,14,24,.55);border:1px solid var(--line);border-radius:16px;
     padding:10px 14px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    box-shadow:0 18px 38px rgba(0,0,0,.4);animation:floaty 6s ease-in-out infinite alternate}
+    box-shadow:0 18px 38px rgba(0,0,0,.4)}
   .chip .cl{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
   .chip .cv{font-family:"Outfit",sans-serif;font-weight:800;font-size:21px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
   .chip .cv.accent{color:var(--accent);transition:color .8s ease}
   .chip-a{left:0;top:34px}
-  .chip{animation:floaty 6s ease-in-out infinite alternate,chipIn .6s cubic-bezier(.22,1,.36,1) backwards}
-  .chip-b{animation-delay:-2.4s,.12s}.chip-c{animation-delay:-4s,.22s}
+  .chip{animation:chipIn .6s cubic-bezier(.22,1,.36,1) backwards}
+  .chip-b{animation-delay:.12s}.chip-c{animation-delay:.22s}
   @keyframes chipIn{from{opacity:0;scale:.82}to{opacity:1;scale:1}}
-  .chip-b{right:0;bottom:40px;animation-delay:-2.4s}
-  .chip-c{right:6px;top:6px;animation-delay:-4s;padding:8px 12px}
+  .chip-b{right:0;bottom:40px}
+  .chip-c{right:6px;top:6px;padding:8px 12px}
   .chip-c .cv{font-size:16px}
 
   /* Customise panel — every tap feels custom */
