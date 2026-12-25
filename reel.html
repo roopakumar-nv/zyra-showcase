@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>ZYRA Reel Stage</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ZYRA Reel">
+<meta name="theme-color" content="#05060d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
@@ -49,6 +54,8 @@
   .pills button[aria-pressed="true"]{color:#06121a}
   .start{position:absolute;z-index:8;left:50%;bottom:96px;transform:translateX(-50%);appearance:none;border:1px solid rgba(255,255,255,.2);background:rgba(8,10,20,.9);color:#f7f8fc;font:inherit;font-size:14px;font-weight:800;min-height:50px;padding:0 26px;border-radius:999px;cursor:pointer;box-shadow:0 16px 40px rgba(0,0,0,.55)}
   .start[hidden]{display:none}
+  body.playing .pills{opacity:0;pointer-events:none;transform:translate(-50%,16px)}
+  .pills{transition:opacity .5s ease,transform .5s ease}
   .endcard{position:absolute;inset:0;z-index:9;display:grid;place-items:center;text-align:center;padding:32px;background:rgba(5,6,14,.92);backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity .5s ease}
   .endcard.show{opacity:1;pointer-events:auto}
   .endcard .brand{font-family:"Outfit",sans-serif;font-weight:900;letter-spacing:.34em;font-size:22px}
@@ -143,6 +150,7 @@ function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
 
 function play() {
   stop();
+  document.body.classList.add("playing");
   $("startBtn").hidden = true;
   $("endcard").classList.remove("show");
   $("hookTitle").innerHTML = 'Your business can look <span class="hl">this premium.</span>';
@@ -153,11 +161,11 @@ function play() {
   later(() => show("transport", true), 9100);
   later(() => show("cafe", true), 12600);
   later(() => { $("endcard").classList.add("show"); $("endcard").setAttribute("aria-hidden","false"); }, 16400);
-  later(() => { $("startBtn").hidden = false; $("startBtn").textContent = "Replay Reel"; }, 19600);
+  later(() => { document.body.classList.remove("playing"); $("startBtn").hidden = false; $("startBtn").textContent = "Replay Reel"; }, 19600);
 }
 
 pills.querySelectorAll("button").forEach(b =>
-  b.addEventListener("click", () => { stop(); $("startBtn").hidden = false; $("startBtn").textContent = "Start Reel"; show(b.dataset.b, true); }));
+  b.addEventListener("click", () => { stop(); document.body.classList.remove("playing"); $("startBtn").hidden = false; $("startBtn").textContent = "Start Reel"; show(b.dataset.b, true); }));
 $("startBtn").addEventListener("click", play);
 $("endcard").addEventListener("click", () => {
   stop(); $("endcard").classList.remove("show");
